@@ -1,0 +1,128 @@
+/* identidad visual: estilos y colores de toda la app */
+
+:root {
+  /* colores base */
+  --bg: #0c0c0e;
+  --bg-2: #131316;
+  --bg-3: #1b1b20;
+  --ink: #f4f4f6;
+  --ink-soft: #c9c9d0;
+  --muted: #82828d;
+  --line: rgba(255, 255, 255, 0.09);
+  /* violeta: rellenos y botones */
+  --accent: #7e3bed;
+  --accent-2: #9a63f2;
+  /* lima: textos y detalles que resaltan */
+  --neon: #c6ff34;
+  /* texto oscuro sobre la lima */
+  --neon-ink: #19200a;
+  /* sombra violeta al pasar el mouse */
+  --glow: 0 0 0 1px rgba(126, 59, 237, 0.7), 0 18px 44px -12px rgba(126, 59, 237, 0.65);
+  /* sombra lima del boton de play */
+  --glow-neon: 0 0 22px -4px rgba(198, 255, 52, 0.75);
+
+  /* fuentes */
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --display: 'Inter Tight', 'Inter', sans-serif;
+
+  /* recorte diagonal de cards y botones */
+  --shard: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sans);
+}
+
+/* fondo negro de toda la app */
+.v-application {
+  background-color: var(--bg) !important;
+  color: var(--ink) !important;
+}
+
+/* titulos grandes en negrita */
+.display {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+/* etiqueta chica arriba de un titulo */
+.eyebrow {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--neon);
+}
+
+/* linea de datos: año genero duracion */
+.catalogo {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* etiqueta hd sobre el poster */
+.tag-hd {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: #fff;
+  background: var(--accent);
+  padding: 3px 8px;
+}
+
+/* nota de la peli */
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: var(--neon-ink);
+  background: var(--neon);
+  padding: 2px 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* numero grande de fondo detras del titulo de seccion */
+.fantasma {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(5rem, 16vw, 13rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+  position: absolute;
+  top: -0.35em;
+  right: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.regla {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+/* apaga las animaciones si el sistema lo pide */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
